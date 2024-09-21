@@ -20,7 +20,7 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 
 	if r.URL.Path != "/" {
 		m := errorPage{ErrorMessage: "Error 404"}
-		etmpl, errrr := template.ParseFiles("../groupie-tracker/frontend/error.html")
+		etmpl, errrr := template.ParseFiles("../groupie-tracker-search/frontend/error.html")
 		if errrr != nil {
 
 			http.Error(w, "Error 500", http.StatusInternalServerError)
@@ -36,9 +36,9 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 	}
 	art := Artist()
 
-	tmpl, err := template.ParseFiles("../groupie-tracker/frontend/index.html")
+	tmpl, err := template.ParseFiles("../groupie-tracker-search/frontend/index.html")
 	if err != nil {
-		etmpl, errrr := template.ParseFiles("../groupie-tracker/frontend/error.html")
+		etmpl, errrr := template.ParseFiles("../groupie-tracker-search/frontend/error.html")
 		if errrr != nil {
 
 			http.Error(w, "Error 500", http.StatusInternalServerError)
@@ -59,7 +59,7 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 	err = tmpl.Execute(w, art)
 	if err != nil {
 		m := errorPage{ErrorMessage: "Error 500"}
-		etmpl, errrr := template.ParseFiles("../groupie-tracker/frontend/error.html")
+		etmpl, errrr := template.ParseFiles("../groupie-tracker-search/frontend/error.html")
 		if errrr != nil {
 
 			http.Error(w, "Error 500", http.StatusInternalServerError)
@@ -97,7 +97,7 @@ func Card(w http.ResponseWriter, r *http.Request) {
 	if !b {
 
 		m := errorPage{ErrorMessage: "Error 404"}
-		etmpl, errrr := template.ParseFiles("../groupie-tracker/frontend/error.html")
+		etmpl, errrr := template.ParseFiles("../groupie-tracker-search/frontend/error.html")
 		if errrr != nil {
 
 			http.Error(w, "Error 500", http.StatusInternalServerError)
@@ -112,14 +112,13 @@ func Card(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		
 		return
 	}
 
-	tmpl, err := template.ParseFiles("../groupie-tracker/frontend/content.html")
+	tmpl, err := template.ParseFiles("../groupie-tracker-search/frontend/content.html")
 	if err != nil {
 		m := errorPage{ErrorMessage: "Error 500"}
-		etmpl, errrr := template.ParseFiles("../groupie-tracker/frontend/error.html")
+		etmpl, errrr := template.ParseFiles("../groupie-tracker-search/frontend/error.html")
 		if errrr != nil {
 
 			http.Error(w, "Error 500", http.StatusInternalServerError)
@@ -140,7 +139,7 @@ func Card(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 
 		m := errorPage{ErrorMessage: "Error 404"}
-		etmpl, errrr := template.ParseFiles("../groupie-tracker/frontend/error.html")
+		etmpl, errrr := template.ParseFiles("../groupie-tracker-search/frontend/error.html")
 		if errrr != nil {
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 			return

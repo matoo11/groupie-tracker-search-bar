@@ -7,14 +7,16 @@
     <title>hello</title>
 </head>
 <body>
-    <div class="search-container">
-    <input type="text" id="searchInput" placeholder="Search...">
-    <button onclick="search()">Search</button>
-</div>
-
+    
     <div class="headerr">
         <h2>groupie tracker</h2>
     </div>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search...">
+        <button onclick="search()">Search</button>
+    </div>
+    
     <div class="all">
         {{range .}}
         <div class="card" onclick="location.href='/abcd?content={{.Name}}'">

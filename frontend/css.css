@@ -25,6 +25,12 @@ body {
     
 }
 
+.search-container {
+  background-color: black;
+  height: 50px;
+  width: 150px;
+  margin: 15px;
+}
 
 .all {
     

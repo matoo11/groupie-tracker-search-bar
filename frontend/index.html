@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="frontend/css.css" rel="stylesheet">
+    <title>hello</title>
+</head>
+<body>
+    <div class="headerr">
+        <h2>groupie tracker</h2>
+    </div>
+    <div class="all">
+        {{range .}}
+        <div class="card" onclick="location.href='/abcd?content={{.Name}}'">
+            <img src="{{.Image}}" alt="Profile Image" class="card-image">
+            <div class="card-info">
+                <h2 class="card-name">{{.Name}}</h2>
+            </div>
+        </div>
+        {{end}}
+    </div>
+    
+</body>
+</html>

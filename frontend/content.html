@@ -1,0 +1,56 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/frontend/content.css">
+    <title>content</title>
+</head>
+<body>
+
+    <div class="header">
+
+        <h1 class="name">{{.Artist.Name}}</h1>
+    </div>
+
+    <div class="back" onclick="location.href='/'">
+        <h1 >back</h1>
+    </div>
+    <div class="art">
+
+        <div class="relation">
+            <h2 class="members:">Members :</h2>
+            {{range.Artist.Members}}
+            <p>{{.}}</p>
+            {{end}}
+
+            <h2>Creationdate :</h2>
+            <p>{{.Artist.Creationdate}}</p>
+
+            <h2>First album :</h2>
+            <p>{{.Artist.FirstAlbum}}</p>
+
+
+            
+            
+        </div>
+        
+
+        <div class="relation">
+            
+            <h1>
+                <span title="{{.Locations.Locations}}">locations</span> | 
+                <span title="{{.Dates.Dates}}">dates</span>
+            </h1>
+              
+            {{range $city, $dates := .Relation.Locations}}
+                <h2>{{$city}}:</h2>
+                {{range $dates}}
+                <p>{{.}}</p>
+                {{end}}
+            {{end}}
+        </div>
+        
+    </div>
+    
+</body>
+</html>

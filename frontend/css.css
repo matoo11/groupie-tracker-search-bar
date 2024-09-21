@@ -28,8 +28,25 @@ body {
 .search-container {
   background-color: black;
   height: 50px;
-  width: 150px;
+  width: 240px;
   margin: 15px;
+  border-radius: 8px;
+  padding: 10px;
+  flex-direction: column;
+  display: flex;
+}
+.click{
+border-radius: 5px;
+}
+
+.textbox{
+border-radius:5px;  
+width: 100%; 
+background-color: #ffffff;
+color: rgb(0, 0, 0);
+
+
+  
 }
 
 .all {

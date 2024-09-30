@@ -14,21 +14,21 @@
     </div>
 
     <div class="back" onclick="location.href='/'">
-        <h1 >back</h1>
+        <h1 class="back-color" >back</h1>
     </div>
     <div class="art">
 
         <div class="relation">
-            <h2 class="members:">Members :</h2>
+            <h2 class="colorr">Members :</h2>
             {{range.Artist.Members}}
-            <p>{{.}}</p>
+            <p class="colorr">{{.}}</p>
             {{end}}
 
-            <h2>Creationdate :</h2>
-            <p>{{.Artist.Creationdate}}</p>
+            <h2 class="colorr">Creationdate :</h2>
+            <p class="colorr">{{.Artist.Creationdate}}</p>
 
-            <h2>First album :</h2>
-            <p>{{.Artist.FirstAlbum}}</p>
+            <h2 class="colorr">First album :</h2>
+            <p class="colorr">{{.Artist.FirstAlbum}}</p>
 
 
             
@@ -38,15 +38,15 @@
 
         <div class="relation">
             
-            <h1>
+            <h1 class="colorr">
                 <span title="{{.Locations.Locations}}">locations</span> | 
                 <span title="{{.Dates.Dates}}">dates</span>
             </h1>
               
             {{range $city, $dates := .Relation.Locations}}
-                <h2>{{$city}}:</h2>
+                <h2 class="colorr">{{$city}}:</h2>
                 {{range $dates}}
-                <p>{{.}}</p>
+                <p class="colorr">{{.}}</p>
                 {{end}}
             {{end}}
         </div>

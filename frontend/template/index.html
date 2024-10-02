@@ -13,8 +13,9 @@
     </div>
     
     <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Search...">
+        <input type="text" id="searchInput" placeholder="Search..." />
         <button onclick="search()">Search</button>
+        <div class="resultBox"></div>
     </div>
     <div class="all">
         {{range .}}
@@ -26,6 +27,65 @@
         </div>
         {{end}}
     </div>
+
+    <script>
+        let suggestions = [];
+        const input = document.getElementById('searchInput');
+        const resultBox = document.querySelector(".resultBox");
+
+        input.addEventListener("keyup", (e) => {
+            const userData = e.target.value.toLowerCase();
+            let emptyArray = [];
+
+            if (userData) {
+                emptyArray = suggestions.filter((data) => {
+                    return data.toLowerCase().startsWith(userData);
+                });
+
+                emptyArray = emptyArray.map(data => `<li>${data}</li>`);
+                resultBox.style.display = "block";
+                showSuggestions(emptyArray);
+            } else {
+                resultBox.style.display = "none";
+            }
+        });
+
+        function showSuggestions(list) {
+            let listData;
+            if (!list.length) {
+                listData = '<li>No suggestions</li>';
+            } else {
+                listData = list.join('');
+            }
+            resultBox.innerHTML = listData;
+
+            const allList = resultBox.querySelectorAll("li");
+            allList.forEach(item => {
+                item.setAttribute("onclick", "select(this)");
+            });
+        }
+
+        function select(element) {
+            input.value = element.textContent;
+            resultBox.innerHTML = '';
+            resultBox.style.display = "none";
+        }
+
+        function search() {
+            const query = input.value.toLowerCase();
+            const artistCards = document.querySelectorAll('.card');
+            artistCards.forEach(card => {
+                const artistName = card.querySelector('.card-name').textContent.toLowerCase();
+
+                if (artistName.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            resultBox.style.display = 'none';
+        }
+    </script>
      
 </body>
 </html>

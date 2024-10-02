@@ -10,7 +10,7 @@
 
     <div class="header">
 
-        <h1 class="name">{{.Artist.Name}}</h1>
+        <h1 class="back-color">{{.Artist.Name}}</h1>
     </div>
 
     <div class="back" onclick="location.href='/'">
@@ -23,12 +23,15 @@
             {{range.Artist.Members}}
             <p class="colorr">{{.}}</p>
             {{end}}
+            <p><br></p>
 
             <h2 class="colorr">Creationdate :</h2>
             <p class="colorr">{{.Artist.Creationdate}}</p>
+            <p><br></p>
 
             <h2 class="colorr">First album :</h2>
             <p class="colorr">{{.Artist.FirstAlbum}}</p>
+            <p><br></p>
 
 
             
@@ -48,6 +51,7 @@
                 {{range $dates}}
                 <p class="colorr">{{.}}</p>
                 {{end}}
+                <p><br></p>
             {{end}}
         </div>
         

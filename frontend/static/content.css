@@ -10,7 +10,7 @@ body {
     flex-direction: column;
     align-items: center;
     overflow: auto;
-    background-color: rgb(79, 0, 96);
+    background-color: #C0D6DF;
 
 }
 
@@ -23,8 +23,8 @@ body {
     max-width: 85%;
     overflow: auto;
     margin-bottom: 60px;
-    background-color: rgb(79, 0, 96);
-    border: 5px solid rgb(203, 0, 243);
+    background-color: #166088;
+    border: 5px solid #C0D6DF;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
     border-radius:20px;
     padding: 15px;
@@ -33,15 +33,15 @@ body {
 
 .back {
     margin-top: 55px;
-    background-color: rgb(79, 0, 96);
-    border: 3.5px solid rgb(203, 0, 243);
+    background-color: #166088;
+    border: 4px solid #C0D6DF;
     justify-content: center;
     padding: 15px;
     padding-top: 10px;
     padding-bottom: 10px;
     width: 75px;
     border-radius: 10px;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
     transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
@@ -55,26 +55,35 @@ body {
 }
 
 .back:hover {
-    box-shadow: 0 8px 16px rgba(203, 0, 243, 0.5);
+    box-shadow: 0 3px 6px #E8E6DC;
     transform: scale(1.05);
 }
 
 .header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     
-    height: 50px;
-    width: 100%;
-    background-color: white;
-    text-align: center;
-    padding-top: 20px;
-    font-size:medium;
-    
+      height: 80px;
+      width: 80%;
+      max-width: 500px;
+      background-color: #4A6FA5;
+      text-align: center;
+      
+      font-size: 23px;
+      border-bottom-left-radius: 65px;
+      border-bottom-right-radius: 65px;
+      border-bottom: 4px solid #C0D6DF;
+      border-left: 4px solid #C0D6DF;
+      border-right: 4px solid #C0D6DF;
+      box-shadow: 0 8px 14px rgba(0, 0, 0, 0.6);
 }
 
 
 .relation {
     margin: 15px;
-    background-color: rgb(79, 0, 96);
-    border: 4px solid rgb(203, 0, 243);
+    background-color: #4F6D7A;
+    border: 4px solid #C0D6DF;
     padding: 15px;
     border-radius: 10px;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);

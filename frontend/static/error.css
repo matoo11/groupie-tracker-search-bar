@@ -10,18 +10,29 @@ body {
     flex-direction: column;
     align-items: center;
     overflow: auto;
-    background-color: turquoise;
-
+    background-color: #C0D6DF;
 }
 
 .errorr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     
-    height: 50px;
-    width: 100%;
-    background-color: white;
-    text-align: center;
-    padding-top: 20px;
-    font-size:medium;
-    
+      height: 80px;
+      width: 80%;
+      max-width: 500px;
+      background-color: #4A6FA5;
+      text-align: center;
+      
+      font-size: 23px;
+      border-bottom-left-radius: 65px;
+      border-bottom-right-radius: 65px;
+      border-bottom: 4px solid #C0D6DF;
+      border-left: 4px solid #C0D6DF;
+      border-right: 4px solid #C0D6DF;
+      box-shadow: 0 8px 14px rgba(0, 0, 0, 0.6);
 }
 
+.ecolor {
+    color: white;
+}

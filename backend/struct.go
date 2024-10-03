@@ -35,3 +35,14 @@ type artist struct {
 	Image        string   `json:"image"`
 	FirstAlbum   string   `json:"firstAlbum"`
 }
+
+type datas struct {
+	Artist    artist
+	Relation  relatio
+	Locations locations
+	Dates     dates
+}
+
+type errorPage struct {
+	ErrorMessage string
+}

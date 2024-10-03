@@ -5,17 +5,6 @@ import (
 	"text/template"
 )
 
-type datas struct {
-	Artist    artist
-	Relation  relatio
-	Locations locations
-	Dates     dates
-}
-
-type errorPage struct {
-	ErrorMessage string
-}
-
 func Asdf(w http.ResponseWriter, r *http.Request) {
 
 	if r.URL.Path != "/" {

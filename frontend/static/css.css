@@ -119,6 +119,7 @@ body {
 .card:hover {
   box-shadow: 0 3px 6px #E8E6DC;
   transform: scale(1.05);
+  transform: translateY(-10px);
 }
 
 .card-info {

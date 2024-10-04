@@ -9,7 +9,7 @@ import (
 func main() {
 
 	http.HandleFunc("/", hello.Asdf)
-	http.HandleFunc("/abcd",hello.Card)
+	http.HandleFunc("/details",hello.Card)
 	http.Handle("/frontend/",
 		http.FileServer(http.Dir(".")))
 	

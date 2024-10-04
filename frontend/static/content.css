@@ -51,6 +51,8 @@ body {
 
 .colorr {
     color: white;
+    column-count: 2;
+    column-gap: 20px;
 }
 
 .back-color {

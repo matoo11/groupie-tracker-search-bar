@@ -13,8 +13,8 @@ func main() {
 	http.Handle("/frontend/",
 		http.FileServer(http.Dir(".")))
 	
-	fmt.Println("http://localhost:8089/")
-	err := http.ListenAndServe(":8089", nil)
+	fmt.Println("http://localhost:8090/")
+	err := http.ListenAndServe(":8090", nil)
 	if err != nil {
 		fmt.Println("error starting the server")
 	} 

@@ -13,13 +13,13 @@
     </div>
     
     <div class="search-container">
-        <input class="search-input" type="text" id="searchInput" placeholder="Search..." />
-        <button class="search-button" onclick="search()">Search</button>
-        <div class="resultBox"></div>
+        <input class="search-input" type="text" id="searchInput" placeholder="Search..." oninput="fetchSuggestion()" />
+        <div class="resultBox" id="resultBox"></div>
     </div>
+
     <div class="all">
         {{range .}}
-        <div class="card" onclick="location.href='/details?content={{.Name}}'">
+        <div class="card" data-id={{.Id}} onclick="location.href='/details?content={{.Name}}'">
             <img src="{{.Image}}" alt="Profile Image" class="card-image">
             <div class="card-info">
                 <h2 class="card-name">{{.Name}}</h2>
@@ -29,29 +29,53 @@
     </div>
 
     <script>
-        let suggestions = [];
         const input = document.getElementById('searchInput');
-        const resultBox = document.querySelector(".resultBox");
+        const resultBox = document.getElementById("resultBox");
 
-        function select(element) {
-            input.value = element.textContent;
-            resultBox.innerHTML = '';
-            resultBox.style.display = "none";
+        function fetchSuggestion() {
+            let query = input.value.toLowerCase();
+            if (query.length === 0) {
+            resultBox.innerHTML = "";
+            return;
+            }
+            fetch(`/search?q=${query}`)
+            .then(response => response.json())
+            .then(data => {
+                resultBox.innerHTML = "";
+                if (!data || data.length === 0) {
+                let noResultDiv = document.createElement("div");
+                noResultDiv.classList.add("suggestion-item");
+                noResultDiv.textContent = "No results found";
+                resultBox.appendChild(noResultDiv);
+                return;
+                }
+                data.forEach(item => {
+                let suggestionDiv = document.createElement("div");
+                suggestionDiv.classList.add("suggestion-item");
+                suggestionDiv.textContent = `${item.value} - ${item.type}`;
+                suggestionDiv.onclick = () => {
+                    input.value = item.value;
+                    resultBox.innerHTML = "";
+                    console.log(item.id);
+                    search(item.id);
+                };
+                resultBox.appendChild(suggestionDiv);
+                });
+            })
+            .catch(error => console.error("Error:", error));
         }
 
-        function search() {
-            const query = input.value.toLowerCase();
+        function search(artistID) {
             const artistCards = document.querySelectorAll('.card');
             artistCards.forEach(card => {
-                const artistName = card.querySelector('.card-name').textContent.toLowerCase();
-
-                if (artistName.includes(query)) {
+                const cardID = card.getAttribute("data-id");
+                console.log(artistID, cardID)
+                if (cardID == artistID) {
                     card.style.display = 'block';
                 } else {
                     card.style.display = 'none';
                 }
             });
-            resultBox.style.display = 'none';
         }
     </script>
      

@@ -1,5 +1,11 @@
 package hello
 
+type SearchResult struct {
+	Id    int `json:"id"`
+	Type  string `json:"type"`
+	Value string `json:"value"`
+}
+
 type relatio struct {
 	Id        int                 `json:"id"`
 	Locations map[string][]string `json:"datesLocations"`

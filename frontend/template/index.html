@@ -11,15 +11,28 @@
     <div class="headerr">
         <h2 class="headercolor">Groupie Tracker</h2>
     </div>
+    <div class="filter-container">
+        <label for="minYear">Min Career Year:</label>
+        <input type="number" id="minYear" placeholder="e.g., 1990" onchange="filterByYear()" />
+    
+        <label for="maxYear">Max Career Year:</label>
+        <input type="number" id="maxYear" placeholder="e.g., 2010" onchange="filterByYear()" />
+
+        <label for="minYear">Min Album Year:</label>
+        <input type="number" id="minAlbum" placeholder="e.g., 1990" onchange="filterByYear()" />
+    
+        <label for="maxYear">Max Album Year:</label>
+        <input type="number" id="maxAlbum" placeholder="e.g., 2010" onchange="filterByYear()" />
+    </div>
     
     <div class="search-container">
         <input class="search-input" type="text" id="searchInput" placeholder="Search..." oninput="fetchSuggestion()" />
         <div class="resultBox" id="resultBox"></div>
     </div>
-
+    <!-- <button type="submit" onclick="fetchSuggestion()">Search</button> -->
     <div class="all">
         {{range .}}
-        <div class="card" data-id={{.Id}} onclick="location.href='/details?content={{.Name}}'">
+        <div class="card" data-id={{.Id}} data-creation="{{.Creationdate}}" data-firstAlbum="{{.FirstAlbum}}" onclick="location.href='/details?content={{.Name}}'">
             <img src="{{.Image}}" alt="Profile Image" class="card-image">
             <div class="card-info">
                 <h2 class="card-name">{{.Name}}</h2>
@@ -34,6 +47,7 @@
 
         function fetchSuggestion() {
             let query = input.value.toLowerCase();
+            let ids = []
             if (query.length === 0) {
             resultBox.innerHTML = "";
             return;
@@ -43,6 +57,7 @@
             .then(data => {
                 resultBox.innerHTML = "";
                 if (!data || data.length === 0) {
+                display(0);
                 let noResultDiv = document.createElement("div");
                 noResultDiv.classList.add("suggestion-item");
                 noResultDiv.textContent = "No results found";
@@ -50,6 +65,7 @@
                 return;
                 }
                 data.forEach(item => {
+                ids.push(item.id)
                 let suggestionDiv = document.createElement("div");
                 suggestionDiv.classList.add("suggestion-item");
                 suggestionDiv.textContent = `${item.value} - ${item.type}`;
@@ -60,17 +76,56 @@
                     search(item.id);
                 };
                 resultBox.appendChild(suggestionDiv);
-                });
+                })
+                display(ids);
             })
             .catch(error => console.error("Error:", error));
         }
+        const artistCards = document.querySelectorAll('.card');
+        function display(artistIDs) {
+            if(artistIDs === 0) {
+                artistCards.forEach(card => {
+                    card.style.display = 'block';
+            });
+            return
+            }
 
-        function search(artistID) {
-            const artistCards = document.querySelectorAll('.card');
             artistCards.forEach(card => {
                 const cardID = card.getAttribute("data-id");
-                console.log(artistID, cardID)
+                const hasID = artistIDs.some(id => id == cardID) 
+                if (hasID) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            })
+        }
+        function search(artistID) {
+            artistCards.forEach(card => {
+                const cardID = card.getAttribute("data-id");
                 if (cardID == artistID) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        function filterByYear() {
+            const minYear = parseInt(document.getElementById("minYear").value);
+            const maxYear = parseInt(document.getElementById("maxYear").value);
+            const minAlbum = parseInt(document.getElementById("minAlbum").value);
+            const maxAlbum = parseInt(document.getElementById("maxAlbum").value);
+
+            artistCards.forEach(card => {
+                const creationDate = card.getAttribute("data-creation");
+                const albumDate = parseInt(card.getAttribute("data-firstAlbum").slice(-4));
+                const matchMin = isNaN(minYear) || creationDate >= minYear;
+                const matchMax = isNaN(maxYear) || creationDate <= maxYear;
+
+                const matchMinA = isNaN(minAlbum) || albumDate >= minAlbum;
+                const matchMaxA = isNaN(maxAlbum) || albumDate <= maxAlbum;
+
+                if(matchMin && matchMax && matchMinA && matchMaxA) {
                     card.style.display = 'block';
                 } else {
                     card.style.display = 'none';

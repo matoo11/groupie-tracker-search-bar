@@ -13,126 +13,47 @@
     </div>
     <div class="filter-container">
         <label for="minYear">Min Career Year:</label>
-        <input type="number" id="minYear" placeholder="e.g., 1990" onchange="filterByYear()" />
+        <input type="number" name="minYear" id="minYear" placeholder="e.g., 1990" value="{{.MinYear}}" />
     
         <label for="maxYear">Max Career Year:</label>
-        <input type="number" id="maxYear" placeholder="e.g., 2010" onchange="filterByYear()" />
+        <input type="number" name="maxYear" id="maxYear" placeholder="e.g., 2010" value="{{.MaxYear}}" />
 
-        <label for="minYear">Min Album Year:</label>
-        <input type="number" id="minAlbum" placeholder="e.g., 1990" onchange="filterByYear()" />
+        <label for="minAlbum">Min Album Year:</label>
+        <input type="number" id="minAlbum" placeholder="e.g., 1990" />
     
-        <label for="maxYear">Max Album Year:</label>
-        <input type="number" id="maxAlbum" placeholder="e.g., 2010" onchange="filterByYear()" />
+        <label for="maxAlbum">Max Album Year:</label>
+        <input type="number" id="maxAlbum" placeholder="e.g., 2010" />
     </div>
     
+    <form action="/search" method="get" id="searchForm">
     <div class="search-container">
-        <input class="search-input" type="text" id="searchInput" placeholder="Search..." oninput="fetchSuggestion()" />
-        <div class="resultBox" id="resultBox"></div>
-    </div>
-    <!-- <button type="submit" onclick="fetchSuggestion()">Search</button> -->
-    <div class="all">
-        {{range .}}
-        <div class="card" data-id={{.Id}} data-creation="{{.Creationdate}}" data-firstAlbum="{{.FirstAlbum}}" onclick="location.href='/details?content={{.Name}}'">
-            <img src="{{.Image}}" alt="Profile Image" class="card-image">
-            <div class="card-info">
-                <h2 class="card-name">{{.Name}}</h2>
+            <input class="search-input" type="text" name="q" id="searchInput" placeholder="Search..."/>
+            <button type="submit" id="search-button"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></button>
+        </div>
+        </form>
+        {{if .Suggestions}}
+            <div class="resultBox" id="resultBox">
+                {{range .Suggestions}}
+                <div class="suggestion-item">{{.Value}} - {{.Type}}</div>
+                {{end}}
             </div>
+        {{else if .Searched}}
+        <div class="resultBox">
+            <div class="suggestion-item">No results found</div>
         </div>
         {{end}}
+
+    <div class="all">
+        {{range .Artists}}
+            {{if or (not $.Searched) (artistInSuggestions . $.Suggestions) }}
+            <div class="card" data-id={{.Id}} data-creation="{{.Creationdate}}" data-firstAlbum="{{.FirstAlbum}}" onclick="location.href='/details?content={{.Name}}'">
+                <img src="{{.Image}}" alt="Profile Image" class="card-image">
+                <div class="card-info">
+                    <h2 class="card-name">{{.Name}}</h2>
+                </div>
+            </div>
+            {{end}}
+        {{end}}
     </div>
-
-    <script>
-        const input = document.getElementById('searchInput');
-        const resultBox = document.getElementById("resultBox");
-
-        function fetchSuggestion() {
-            let query = input.value.toLowerCase();
-            let ids = []
-            if (query.length === 0) {
-            resultBox.innerHTML = "";
-            return;
-            }
-            fetch(`/search?q=${query}`)
-            .then(response => response.json())
-            .then(data => {
-                resultBox.innerHTML = "";
-                if (!data || data.length === 0) {
-                display(0);
-                let noResultDiv = document.createElement("div");
-                noResultDiv.classList.add("suggestion-item");
-                noResultDiv.textContent = "No results found";
-                resultBox.appendChild(noResultDiv);
-                return;
-                }
-                data.forEach(item => {
-                ids.push(item.id)
-                let suggestionDiv = document.createElement("div");
-                suggestionDiv.classList.add("suggestion-item");
-                suggestionDiv.textContent = `${item.value} - ${item.type}`;
-                suggestionDiv.onclick = () => {
-                    input.value = item.value;
-                    resultBox.innerHTML = "";
-                    console.log(item.id);
-                    search(item.id);
-                };
-                resultBox.appendChild(suggestionDiv);
-                })
-                display(ids);
-            })
-            .catch(error => console.error("Error:", error));
-        }
-        const artistCards = document.querySelectorAll('.card');
-        function display(artistIDs) {
-            if(artistIDs === 0) {
-                artistCards.forEach(card => {
-                    card.style.display = 'block';
-            });
-            return
-            }
-
-            artistCards.forEach(card => {
-                const cardID = card.getAttribute("data-id");
-                const hasID = artistIDs.some(id => id == cardID) 
-                if (hasID) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            })
-        }
-        function search(artistID) {
-            artistCards.forEach(card => {
-                const cardID = card.getAttribute("data-id");
-                if (cardID == artistID) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-        function filterByYear() {
-            const minYear = parseInt(document.getElementById("minYear").value);
-            const maxYear = parseInt(document.getElementById("maxYear").value);
-            const minAlbum = parseInt(document.getElementById("minAlbum").value);
-            const maxAlbum = parseInt(document.getElementById("maxAlbum").value);
-
-            artistCards.forEach(card => {
-                const creationDate = card.getAttribute("data-creation");
-                const albumDate = parseInt(card.getAttribute("data-firstAlbum").slice(-4));
-                const matchMin = isNaN(minYear) || creationDate >= minYear;
-                const matchMax = isNaN(maxYear) || creationDate <= maxYear;
-
-                const matchMinA = isNaN(minAlbum) || albumDate >= minAlbum;
-                const matchMaxA = isNaN(maxAlbum) || albumDate <= maxAlbum;
-
-                if(matchMin && matchMax && matchMinA && matchMaxA) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-    </script>
-     
 </body>
 </html>

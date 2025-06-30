@@ -1,70 +1,69 @@
 package hello
 
 import (
+	"fmt"
 	"net/http"
 	"strings"
 	"text/template"
 )
 
-func Asdf(w http.ResponseWriter, r *http.Request) {
+type PageData struct {
+	Artists      []artist
+	Suggestions  []SearchResult
+	Searched     bool
+}
 
+func artistInSuggestions(artist artist, suggestions []SearchResult) bool {
+	for _, s := range suggestions {
+		if s.Id == artist.Id {
+			return true
+		}
+	}
+	return false
+}
+
+func Asdf(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		m := errorPage{ErrorMessage: "Error 404"}
 		etmpl, errrr := template.ParseFiles("../groupie-tracker-search/frontend/template/error.html")
 		if errrr != nil {
-
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 			return
 		}
 		w.WriteHeader(http.StatusNotFound)
-		errr := etmpl.Execute(w, m)
-		if errr != nil {
-
+		err := etmpl.Execute(w, m)
+		if err != nil {
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 		}
 		return
 	}
 
 	art := Artist()
-
-	tmpl, err := template.ParseFiles("../groupie-tracker-search/frontend/template/index.html")
-	if err != nil {
-		etmpl, errrr := template.ParseFiles("../groupie-tracker-search/frontend/template/error.html")
-		if errrr != nil {
-
-			http.Error(w, "Error 500", http.StatusInternalServerError)
-			return
-		}
-		m := errorPage{ErrorMessage: "Error 500"}
-		w.WriteHeader(http.StatusInternalServerError)
-		errr := etmpl.Execute(w, m)
-
-		if errr != nil {
-
-			http.Error(w, "Error 500", http.StatusInternalServerError)
-		}
-
-		return
+	data := PageData{
+		Artists:     art,
+		Suggestions: nil,
+		Searched:    false,
 	}
 
-	err = tmpl.Execute(w, art)
+	tmpl := template.Must(template.New("").Funcs(template.FuncMap{
+		"artistInSuggestions": artistInSuggestions,
+	}).ParseFiles("../groupie-tracker-search/frontend/template/index.html"))
+	err := tmpl.ExecuteTemplate(w, "index.html", data)
 	if err != nil {
+		fmt.Println(err)
 		m := errorPage{ErrorMessage: "Error 500"}
 		etmpl, errrr := template.ParseFiles("../groupie-tracker-search/frontend/template/error.html")
 		if errrr != nil {
-
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 			return
 		}
 		w.WriteHeader(http.StatusInternalServerError)
-		errr := etmpl.Execute(w, m)
-		if errr != nil {
-
+		err := etmpl.Execute(w, m)
+		if err != nil {
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 		}
 		return
 	}
-
 }
 
 func Card(w http.ResponseWriter, r *http.Request) {

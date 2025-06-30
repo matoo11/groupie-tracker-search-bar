@@ -32,8 +32,8 @@ body {
   flex: 1;
 }
 
-.search-button {
-  background-color: #4F6D7A;
+#search-button {
+  background-color: #5790a8;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -41,7 +41,7 @@ body {
   transition: background-color 0.3s;
 }
 
-.search-button:hover {
+#search-button:hover {
   background-color: #166088;
 }
 

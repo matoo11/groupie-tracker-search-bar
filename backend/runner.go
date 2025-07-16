@@ -9,6 +9,7 @@ import (
 
 type PageData struct {
 	Artists      []artist
+	Locations	 []locations
 	Suggestions  []SearchResult
 	Searched     bool
 }
@@ -39,8 +40,11 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 	}
 
 	art := Artist()
+	loc := Locations().Index
+	
 	data := PageData{
 		Artists:     art,
+		Locations:	 loc,
 		Suggestions: nil,
 		Searched:    false,
 	}

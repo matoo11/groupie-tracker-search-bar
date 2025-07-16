@@ -8,12 +8,11 @@ import (
 )
 
 func SearchHandler(w http.ResponseWriter, r *http.Request) {
-	query := r.URL.Query().Get("q")
+	query := strings.TrimSpace(strings.Split((r.URL.Query().Get("q")), "-")[0])
 	minCareer := r.URL.Query().Get("minCareer")
 	maxCareer := r.URL.Query().Get("maxCareer")
 	minAlbum := r.URL.Query().Get("minAlbum")
 	maxAlbum := r.URL.Query().Get("maxAlbum")
-
 	artists := Artist()
 	var results []SearchResult
 	searched := false
@@ -55,8 +54,11 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 		searched = false
 		results = nil
 	}
+	loc := Locations().Index
+
 	data := PageData{
 		Artists:     artists,
+		Locations:	 loc,
 		Suggestions: results,
 		Searched:    searched,
 	}
